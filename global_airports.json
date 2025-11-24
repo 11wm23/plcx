@@ -1,0 +1,502 @@
+[
+  {
+    "name": "北京首都国际机场",
+    "code": "ZBAA",
+    "location": "中国 · 北京",
+    "tower": "118.800 MHz",
+    "ground": "121.700 MHz",
+    "approach": "124.300 MHz",
+    "clearance": "119.300 MHz",
+    "area": "125.400 MHz"
+  },
+  {
+    "name": "北京大兴国际机场",
+    "code": "ZBAD",
+    "location": "中国 · 北京",
+    "tower": "118.300 MHz",
+    "ground": "121.900 MHz",
+    "approach": "125.700 MHz",
+    "clearance": "119.900 MHz",
+    "area": "127.800 MHz"
+  },
+  {
+    "name": "上海浦东国际机场",
+    "code": "ZSPD",
+    "location": "中国 · 上海",
+    "tower": "118.700 MHz",
+    "ground": "121.600 MHz",
+    "approach": "125.500 MHz",
+    "clearance": "119.500 MHz",
+    "area": "127.200 MHz"
+  },
+  {
+    "name": "纽约肯尼迪国际机场",
+    "code": "KJFK",
+    "location": "美国 · 纽约",
+    "tower": "118.700 MHz",
+    "ground": "121.800 MHz",
+    "approach": "125.400 MHz",
+    "clearance": "119.100 MHz",
+    "area": "127.500 MHz"
+  },
+  {
+    "name": "伦敦希思罗国际机场",
+    "code": "EGLL",
+    "location": "英国 · 伦敦",
+    "tower": "118.500 MHz",
+    "ground": "121.700 MHz",
+    "approach": "125.200 MHz",
+    "clearance": "119.300 MHz",
+    "area": "127.300 MHz"
+  },
+  {
+    "name": "东京成田国际机场",
+    "code": "RJAA",
+    "location": "日本 · 东京",
+    "tower": "118.600 MHz",
+    "ground": "121.900 MHz",
+    "approach": "125.300 MHz",
+    "clearance": "119.400 MHz",
+    "area": "127.600 MHz"
+  },
+  {
+    "name": "法兰克福国际机场",
+    "code": "EDDF",
+    "location": "德国 · 法兰克福",
+    "tower": "118.400 MHz",
+    "ground": "121.600 MHz",
+    "approach": "125.100 MHz",
+    "clearance": "119.200 MHz",
+    "area": "127.400 MHz"
+  },
+  {
+    "name": "巴黎戴高乐国际机场",
+    "code": "LFPG",
+    "location": "法国 · 巴黎",
+    "tower": "118.300 MHz",
+    "ground": "121.500 MHz",
+    "approach": "125.000 MHz",
+    "clearance": "119.000 MHz",
+    "area": "127.200 MHz"
+  },
+  {
+    "name": "悉尼金斯福德·史密斯机场",
+    "code": "YSSY",
+    "location": "澳大利亚 · 悉尼",
+    "tower": "118.800 MHz",
+    "ground": "122.000 MHz",
+    "approach": "125.600 MHz",
+    "clearance": "119.500 MHz",
+    "area": "127.800 MHz"
+  },
+  {
+    "name": "迪拜国际机场",
+    "code": "OMDB",
+    "location": "阿联酋 · 迪拜",
+    "tower": "118.900 MHz",
+    "ground": "122.100 MHz",
+    "approach": "125.700 MHz",
+    "clearance": "119.600 MHz",
+    "area": "127.900 MHz"
+  },
+  {
+    "name": "新加坡樟宜国际机场",
+    "code": "WSSS",
+    "location": "新加坡 · 新加坡",
+    "tower": "118.200 MHz",
+    "ground": "121.400 MHz",
+    "approach": "124.900 MHz",
+    "clearance": "118.900 MHz",
+    "area": "127.100 MHz"
+  },
+  {
+    "name": "洛杉矶国际机场",
+    "code": "KLAX",
+    "location": "美国 · 洛杉矶",
+    "tower": "118.500 MHz",
+    "ground": "121.300 MHz",
+    "approach": "125.100 MHz",
+    "clearance": "119.300 MHz",
+    "area": "127.300 MHz"
+  },
+  {
+    "name": "芝加哥奥黑尔国际机场",
+    "code": "KORD",
+    "location": "美国 · 芝加哥",
+    "tower": "118.700 MHz",
+    "ground": "121.600 MHz",
+    "approach": "125.300 MHz",
+    "clearance": "119.400 MHz",
+    "area": "127.500 MHz"
+  },
+  {
+    "name": "香港国际机场",
+    "code": "VHHH",
+    "location": "中国 · 香港",
+    "tower": "118.400 MHz",
+    "ground": "121.200 MHz",
+    "approach": "127.100 MHz",
+    "clearance": "120.900 MHz",
+    "area": "128.900 MHz"
+  },
+  {
+    "name": "广州白云国际机场",
+    "code": "ZGGG",
+    "location": "中国 · 广州",
+    "tower": "118.100 MHz",
+    "ground": "121.800 MHz",
+    "approach": "126.100 MHz",
+    "clearance": "119.900 MHz",
+    "area": "127.700 MHz"
+  },
+  {
+    "name": "深圳宝安国际机场",
+    "code": "ZGSZ",
+    "location": "中国 · 深圳",
+    "tower": "118.300 MHz",
+    "ground": "121.500 MHz",
+    "approach": "126.300 MHz",
+    "clearance": "120.100 MHz",
+    "area": "128.100 MHz"
+  },
+  {
+    "name": "成都双流国际机场",
+    "code": "ZUUU",
+    "location": "中国 · 成都",
+    "tower": "118.500 MHz",
+    "ground": "121.300 MHz",
+    "approach": "126.500 MHz",
+    "clearance": "120.300 MHz",
+    "area": "128.300 MHz"
+  },
+  {
+    "name": "阿姆斯特丹史基浦国际机场",
+    "code": "EHAM",
+    "location": "荷兰 · 阿姆斯特丹",
+    "tower": "118.600 MHz",
+    "ground": "121.400 MHz",
+    "approach": "125.200 MHz",
+    "clearance": "119.200 MHz",
+    "area": "127.400 MHz"
+  },
+  {
+    "name": "首尔仁川国际机场",
+    "code": "RKSI",
+    "location": "韩国 · 首尔",
+    "tower": "118.500 MHz",
+    "ground": "121.700 MHz",
+    "approach": "125.400 MHz",
+    "clearance": "119.300 MHz",
+    "area": "127.600 MHz"
+  },
+  {
+    "name": "莫斯科谢列梅捷沃国际机场",
+    "code": "UUDD",
+    "location": "俄罗斯 · 莫斯科",
+    "tower": "118.400 MHz",
+    "ground": "121.500 MHz",
+    "approach": "125.100 MHz",
+    "clearance": "119.100 MHz",
+    "area": "127.300 MHz"
+  },
+  {
+    "name": "悉尼金斯福德·史密斯机场",
+    "code": "YSSY",
+    "location": "澳大利亚 · 悉尼",
+    "tower": "118.800 MHz",
+    "ground": "122.000 MHz",
+    "approach": "125.600 MHz",
+    "clearance": "119.500 MHz",
+    "area": "127.800 MHz"
+  },
+  {
+    "name": "达拉斯-沃斯堡国际机场",
+    "code": "KDFW",
+    "location": "美国 · 达拉斯",
+    "tower": "118.300 MHz",
+    "ground": "121.200 MHz",
+    "approach": "125.000 MHz",
+    "clearance": "119.000 MHz",
+    "area": "127.200 MHz"
+  },
+  {
+    "name": "亚特兰大哈兹菲尔德-杰克逊国际机场",
+    "code": "KATL",
+    "location": "美国 · 亚特兰大",
+    "tower": "118.700 MHz",
+    "ground": "121.600 MHz",
+    "approach": "125.300 MHz",
+    "clearance": "119.400 MHz",
+    "area": "127.500 MHz"
+  },
+  {
+    "name": "迈阿密国际机场",
+    "code": "KMIA",
+    "location": "美国 · 迈阿密",
+    "tower": "118.500 MHz",
+    "ground": "121.400 MHz",
+    "approach": "125.200 MHz",
+    "clearance": "119.200 MHz",
+    "area": "127.400 MHz"
+  },
+  {
+    "name": "圣保罗/瓜鲁柳斯国际机场",
+    "code": "SBGR",
+    "location": "巴西 · 圣保罗",
+    "tower": "118.600 MHz",
+    "ground": "121.500 MHz",
+    "approach": "125.300 MHz",
+    "clearance": "119.300 MHz",
+    "area": "127.500 MHz"
+  },
+  {
+    "name": "伊斯坦布尔机场",
+    "code": "LTFM",
+    "location": "土耳其 · 伊斯坦布尔",
+    "tower": "118.400 MHz",
+    "ground": "121.300 MHz",
+    "approach": "125.100 MHz",
+    "clearance": "119.100 MHz",
+    "area": "127.300 MHz"
+  },
+  {
+    "name": "马德里巴拉哈斯机场",
+    "code": "LEMD",
+    "location": "西班牙 · 马德里",
+    "tower": "118.200 MHz",
+    "ground": "121.100 MHz",
+    "approach": "124.900 MHz",
+    "clearance": "118.900 MHz",
+    "area": "127.100 MHz"
+  },
+  {
+    "name": "慕尼黑机场",
+    "code": "EDDM",
+    "location": "德国 · 慕尼黑",
+    "tower": "118.500 MHz",
+    "ground": "121.400 MHz",
+    "approach": "125.200 MHz",
+    "clearance": "119.200 MHz",
+    "area": "127.400 MHz"
+  },
+  {
+    "name": "北京首都国际机场",
+    "code": "ZBAA",
+    "location": "中国 · 北京",
+    "tower": "118.800 MHz",
+    "ground": "121.700 MHz",
+    "approach": "124.300 MHz",
+    "clearance": "119.300 MHz",
+    "area": "125.400 MHz"
+  },
+  {
+    "name": "上海虹桥国际机场",
+    "code": "ZSSS",
+    "location": "中国 · 上海",
+    "tower": "118.200 MHz",
+    "ground": "121.900 MHz",
+    "approach": "125.900 MHz",
+    "clearance": "119.700 MHz",
+    "area": "127.400 MHz"
+  },
+  {
+    "name": "成都天府国际机场",
+    "code": "ZUTF",
+    "location": "中国 · 成都",
+    "tower": "118.900 MHz",
+    "ground": "122.100 MHz",
+    "approach": "126.800 MHz",
+    "clearance": "120.600 MHz",
+    "area": "128.600 MHz"
+  },
+  {
+    "name": "西安咸阳国际机场",
+    "code": "ZLXY",
+    "location": "中国 · 西安",
+    "tower": "118.900 MHz",
+    "ground": "121.400 MHz",
+    "approach": "126.700 MHz",
+    "clearance": "120.500 MHz",
+    "area": "128.500 MHz"
+  },
+  {
+    "name": "重庆江北国际机场",
+    "code": "ZUCK",
+    "location": "中国 · 重庆",
+    "tower": "119.000 MHz",
+    "ground": "122.000 MHz",
+    "approach": "126.900 MHz",
+    "clearance": "120.700 MHz",
+    "area": "128.700 MHz"
+  },
+  {
+    "name": "澳门国际机场",
+    "code": "VMMC",
+    "location": "中国 · 澳门",
+    "tower": "118.600 MHz",
+    "ground": "121.400 MHz",
+    "approach": "127.200 MHz",
+    "clearance": "121.100 MHz",
+    "area": "129.000 MHz"
+  },
+  {
+    "name": "台北桃园国际机场",
+    "code": "RCTP",
+    "location": "中国 · 台湾",
+    "tower": "118.600 MHz",
+    "ground": "121.100 MHz",
+    "approach": "127.300 MHz",
+    "clearance": "121.000 MHz",
+    "area": "129.100 MHz"
+  },
+  {
+    "name": "武汉天河国际机场",
+    "code": "ZHHH",
+    "location": "中国 · 武汉",
+    "tower": "118.400 MHz",
+    "ground": "121.600 MHz",
+    "approach": "126.200 MHz",
+    "clearance": "120.000 MHz",
+    "area": "128.000 MHz"
+  },
+  {
+    "name": "郑州新郑国际机场",
+    "code": "ZHCC",
+    "location": "中国 · 郑州",
+    "tower": "118.200 MHz",
+    "ground": "121.500 MHz",
+    "approach": "126.000 MHz",
+    "clearance": "119.800 MHz",
+    "area": "127.900 MHz"
+  },
+  {
+    "name": "杭州萧山国际机场",
+    "code": "ZSHC",
+    "location": "中国 · 杭州",
+    "tower": "118.500 MHz",
+    "ground": "121.700 MHz",
+    "approach": "125.800 MHz",
+    "clearance": "119.600 MHz",
+    "area": "127.500 MHz"
+  },
+  {
+    "name": "南京禄口国际机场",
+    "code": "ZSNJ",
+    "location": "中国 · 南京",
+    "tower": "118.300 MHz",
+    "ground": "121.800 MHz",
+    "approach": "125.600 MHz",
+    "clearance": "119.400 MHz",
+    "area": "127.300 MHz"
+  },
+  {
+    "name": "青岛胶东国际机场",
+    "code": "ZSQC",
+    "location": "中国 · 青岛",
+    "tower": "118.900 MHz",
+    "ground": "122.200 MHz",
+    "approach": "126.600 MHz",
+    "clearance": "120.400 MHz",
+    "area": "128.400 MHz"
+  },
+  {
+    "name": "长沙黄花国际机场",
+    "code": "ZGHA",
+    "location": "中国 · 长沙",
+    "tower": "118.100 MHz",
+    "ground": "121.900 MHz",
+    "approach": "126.300 MHz",
+    "clearance": "120.100 MHz",
+    "area": "128.100 MHz"
+  },
+  {
+    "name": "厦门高崎国际机场",
+    "code": "ZSAM",
+    "location": "中国 · 厦门",
+    "tower": "118.200 MHz",
+    "ground": "121.400 MHz",
+    "approach": "125.700 MHz",
+    "clearance": "119.700 MHz",
+    "area": "127.600 MHz"
+  },
+  {
+    "name": "昆明长水国际机场",
+    "code": "ZPPP",
+    "location": "中国 · 昆明",
+    "tower": "118.300 MHz",
+    "ground": "121.700 MHz",
+    "approach": "126.100 MHz",
+    "clearance": "119.900 MHz",
+    "area": "127.700 MHz"
+  },
+  {
+    "name": "洛杉矶国际机场",
+    "code": "KLAX",
+    "location": "美国 · 洛杉矶",
+    "tower": "118.500 MHz",
+    "ground": "121.300 MHz",
+    "approach": "125.100 MHz",
+    "clearance": "119.300 MHz",
+    "area": "127.300 MHz"
+  },
+  {
+    "name": "东京羽田国际机场",
+    "code": "RJTT",
+    "location": "日本 · 东京",
+    "tower": "118.700 MHz",
+    "ground": "121.800 MHz",
+    "approach": "125.400 MHz",
+    "clearance": "119.500 MHz",
+    "area": "127.700 MHz"
+  },
+  {
+    "name": "旧金山国际机场",
+    "code": "KSFO",
+    "location": "美国 · 旧金山",
+    "tower": "118.600 MHz",
+    "ground": "121.400 MHz",
+    "approach": "125.200 MHz",
+    "clearance": "119.200 MHz",
+    "area": "127.400 MHz"
+  },
+  {
+    "name": "曼谷素万那普国际机场",
+    "code": "VTBS",
+    "location": "泰国 · 曼谷",
+    "tower": "118.400 MHz",
+    "ground": "121.500 MHz",
+    "approach": "125.300 MHz",
+    "clearance": "119.300 MHz",
+    "area": "127.500 MHz"
+  },
+  {
+    "name": "孟买贾特拉帕蒂·希瓦吉国际机场",
+    "code": "VABB",
+    "location": "印度 · 孟买",
+    "tower": "118.500 MHz",
+    "ground": "121.600 MHz",
+    "approach": "125.400 MHz",
+    "clearance": "119.400 MHz",
+    "area": "127.600 MHz"
+  },
+  {
+    "name": "多伦多皮尔逊国际机场",
+    "code": "CYYZ",
+    "location": "加拿大 · 多伦多",
+    "tower": "118.700 MHz",
+    "ground": "121.900 MHz",
+    "approach": "125.500 MHz",
+    "clearance": "119.600 MHz",
+    "area": "127.700 MHz"
+  },
+  {
+    "name": "圣保罗瓜鲁柳斯国际机场",
+    "code": "SBGR",
+    "location": "巴西 · 圣保罗",
+    "tower": "118.300 MHz",
+    "ground": "121.400 MHz",
+    "approach": "125.100 MHz",
+    "clearance": "119.100 MHz",
+    "area": "127.300 MHz"
+  }
+]

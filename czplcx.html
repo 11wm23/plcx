@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>全球机场频率查询系统</title>
+  <!-- 引入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入 Font Awesome -->
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <!-- Tailwind CSS 配置 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            secondary: '#36CFFB',
+            neutral: '#F5F7FA',
+            dark: '#1D2129',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <!-- 自定义工具类 -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .card-shadow {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      }
+      .text-gradient {
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+    }
+  </style>
+  <style>
+    /* 全局样式 */
+    body {
+      background-color: #F8FAFC;
+      background-image: radial-gradient(circle at 25px 25px, rgba(22, 93, 255, 0.05) 2px, transparent 0);
+      background-size: 50px 50px;
+    }
+    
+    /* 动画 */
+    .fade-in {
+      animation: fadeIn 0.5s ease-in-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* 搜索框动画 */
+    .search-input:focus {
+      transition: all 0.3s ease;
+    }
+    
+    /* 结果卡片悬停效果 */
+    .result-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans">
+  <header class="w-full bg-white shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex justify-between items-center">
+        <div class="flex items-center space-x-2">
+          <i class="fa fa-plane text-primary text-3xl"></i>
+          <h1 class="text-2xl font-bold text-dark">机场频率查询系统</h1>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- 搜索区域 -->
+    <section class="max-w-3xl mx-auto mb-16">
+      <div class="text-center mb-8">
+        <h2 class="text-[clamp(1.8rem,5vw,2.8rem)] font-bold text-dark mb-4">快速查询全球机场频率</h2>
+        <p class="text-gray-600 text-lg">输入机场名称或四字代码，获取完整的通信频率信息</p>
+      </div>
+      
+      <div class="flex items-center justify-center max-w-xl mx-auto">
+        <div class="relative flex-grow">
+          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <i class="fa fa-search text-gray-400"></i>
+          </div>
+          <input 
+            type="text" 
+            id="airport-input" 
+            class="search-input block w-full pl-10 pr-24 py-4 border border-gray-300 rounded-lg bg-white text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary text-base"
+            placeholder="输入机场名称（如：北京首都）或机场代码（如：ZBAA）"
+            autocomplete="off"
+          >
+          <button 
+            id="search-button" 
+            class="absolute right-2 top-2 bottom-2 px-6 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+          >
+            查询
+          </button>
+        </div>
+        <button 
+          id="contact-button" 
+          class="ml-4 h-12 px-6 bg-secondary text-white font-medium rounded-lg hover:bg-secondary/90 focus:outline-none focus:ring-2 focus:ring-secondary/50 transition-all"
+          onclick="openContactModal()"
+        >
+          联系我们
+        </button>
+      </div>
+      
+      <!-- 快速访问机场列表 -->
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <button class="quick-access px-4 py-2 bg-neutral text-gray-700 rounded-full text-sm hover:bg-primary/10 transition-all">ZBAA</button>
+        <button class="quick-access px-4 py-2 bg-neutral text-gray-700 rounded-full text-sm hover:bg-primary/10 transition-all">ZBAD</button>
+        <button class="quick-access px-4 py-2 bg-neutral text-gray-700 rounded-full text-sm hover:bg-primary/10 transition-all">ZSPD</button>
+        <button class="quick-access px-4 py-2 bg-neutral text-gray-700 rounded-full text-sm hover:bg-primary/10 transition-all">KJFK</button>
+        <button class="quick-access px-4 py-2 bg-neutral text-gray-700 rounded-full text-sm hover:bg-primary/10 transition-all">EGLL</button>
+        <button class="quick-access px-4 py-2 bg-neutral text-gray-700 rounded-full text-sm hover:bg-primary/10 transition-all">RJAA</button>
+        <button class="quick-access px-4 py-2 bg-neutral text-gray-700 rounded-full text-sm hover:bg-primary/10 transition-all">EDDF</button>
+        <button class="quick-access px-4 py-2 bg-neutral text-gray-700 rounded-full text-sm hover:bg-primary/10 transition-all">LFPG</button>
+        <button class="quick-access px-4 py-2 bg-neutral text-gray-700 rounded-full text-sm hover:bg-primary/10 transition-all">VHHH</button>
+      </div>
+    </section>
+
+    <!-- 结果展示区域 -->
+    <section id="results-container" class="max-w-4xl mx-auto hidden">
+      <!-- 加载状态 -->
+      <div id="loading" class="hidden text-center py-16">
+        <div class="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-primary"></div>
+        <p class="mt-4 text-gray-600">正在查询频率信息...</p>
+      </div>
+      
+      <!-- 错误状态 -->
+      <div id="error-message" class="hidden bg-red-50 border border-red-200 rounded-lg p-6 text-center">
+        <i class="fa fa-exclamation-circle text-red-500 text-3xl mb-3"></i>
+        <p class="text-red-700" id="error-text">未找到该机场信息，请检查输入</p>
+      </div>
+      
+      <!-- 多机场列表 -->
+      <div id="airport-list" class="hidden mb-8 fade-in">
+        <h3 class="text-xl font-semibold text-dark mb-4" id="city-name">北京的机场列表</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3" id="airport-items">
+          <!-- 机场项目将通过JS动态添加 -->
+        </div>
+      </div>
+      
+      <!-- 结果卡片 -->
+      <div id="result-card" class="result-card fade-in bg-white rounded-xl p-6 md:p-8 card-shadow">
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 pb-6 border-b border-gray-100">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-bold text-dark mb-1" id="airport-name">北京首都国际机场</h2>
+            <div class="flex items-center space-x-2">
+              <span class="text-lg font-semibold text-primary" id="airport-code">ZBAA</span>
+              <span class="text-gray-400">|</span>
+              <span class="text-gray-600" id="airport-location">中国 · 北京</span>
+            </div>
+          </div>
+          <button id="copy-button" class="mt-4 md:mt-0 px-4 py-2 bg-neutral text-gray-700 rounded-lg hover:bg-primary/10 transition-all flex items-center space-x-2">
+            <i class="fa fa-copy"></i>
+            <span>复制所有频率</span>
+          </button>
+        </div>
+        
+        <!-- 频率信息网格 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- 塔台频率 (左上) -->
+          <div class="bg-neutral rounded-lg p-5">
+            <div class="flex items-center space-x-3 mb-3">
+              <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                <i class="fa fa-building"></i>
+              </div>
+              <h3 class="font-semibold text-gray-800">塔台频率</h3>
+            </div>
+            <p class="text-2xl font-bold text-dark" id="tower-frequency">118.800 MHz</p>
+            <p class="text-sm text-gray-500 mt-1">Tower</p>
+          </div>
+          
+          <!-- 地面频率 (右上) -->
+          <div class="bg-neutral rounded-lg p-5">
+            <div class="flex items-center space-x-3 mb-3">
+              <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                <i class="fa fa-map-marker"></i>
+              </div>
+              <h3 class="font-semibold text-gray-800">地面频率</h3>
+            </div>
+            <p class="text-2xl font-bold text-dark" id="ground-frequency">121.700 MHz</p>
+            <p class="text-sm text-gray-500 mt-1">Ground</p>
+          </div>
+          
+          <!-- 进近频率 (左下) -->
+          <div class="bg-neutral rounded-lg p-5">
+            <div class="flex items-center space-x-3 mb-3">
+              <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                <i class="fa fa-signal"></i>
+              </div>
+              <h3 class="font-semibold text-gray-800">进近频率</h3>
+            </div>
+            <p class="text-2xl font-bold text-dark" id="approach-frequency">124.300 MHz</p>
+            <p class="text-sm text-gray-500 mt-1">Approach</p>
+          </div>
+          
+          <!-- 区域管制频率 (右下) -->
+          <div class="bg-neutral rounded-lg p-5">
+            <div class="flex items-center space-x-3 mb-3">
+              <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                <i class="fa fa-globe"></i>
+              </div>
+              <h3 class="font-semibold text-gray-800">区域频率</h3>
+            </div>
+            <p class="text-2xl font-bold text-dark" id="area-frequency">125.400 MHz</p>
+            <p class="text-sm text-gray-500 mt-1">Area Control</p>
+          </div>
+          
+          <!-- 放行频率 (占据一整行) -->
+          <div class="bg-neutral rounded-lg p-5 md:col-span-2">
+            <div class="flex items-center space-x-3 mb-3">
+              <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                <i class="fa fa-paper-plane"></i>
+              </div>
+              <h3 class="font-semibold text-gray-800">放行频率</h3>
+            </div>
+            <p class="text-2xl font-bold text-dark" id="clearance-frequency">119.300 MHz</p>
+            <p class="text-sm text-gray-500 mt-1">Clearance</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 更多信息 -->
+      <div class="mt-8 bg-neutral rounded-lg p-6">
+        <h3 class="font-semibold text-gray-800 mb-4">使用说明</h3>
+        <ul class="space-y-2 text-gray-600">
+          <li class="flex items-start space-x-2">
+            <i class="fa fa-info-circle text-primary mt-1"></i>
+            <span>放行频率用于获取放行许可</span>
+          </li>
+          <li class="flex items-start space-x-2">
+            <i class="fa fa-info-circle text-primary mt-1"></i>
+            <span>地面频率用于机场地面移动时与地面管制员通信</span>
+          </li>
+          <li class="flex items-start space-x-2">
+            <i class="fa fa-info-circle text-primary mt-1"></i>
+            <span>塔台频率用于起飞和降落阶段与塔台管制员通信</span>
+          </li>
+          <li class="flex items-start space-x-2">
+            <i class="fa fa-info-circle text-primary mt-1"></i>
+            <span>进近频率用于接近机场和离场阶段与进近管制员通信</span>
+          </li>
+          <li class="flex items-start space-x-2">
+            <i class="fa fa-info-circle text-primary mt-1"></i>
+            <span>区域频率用于航路飞行时与区域管制员通信</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+    
+    <!-- 首次使用提示 -->
+    <section id="welcome-section" class="max-w-3xl mx-auto text-center">
+      <div class="bg-white rounded-xl p-8 card-shadow">
+        <i class="fa fa-radio text-6xl text-primary/30 mb-6"></i>
+        <h2 class="text-2xl font-bold text-dark mb-4">欢迎使用全球频率查询系统</h2>
+        <p class="text-gray-600 mb-6">本系统提供全球所有主要机场的通信频率信息，包括塔台、地面、进近、放行和区域管制频率。</p>
+        <div class="flex flex-col sm:flex-row justify-center gap-4">
+          <a href="#" class="px-6 py-3 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all flex items-center justify-center">
+            <i class="fa fa-search mr-2"></i>
+            <span>开始查询</span>
+          </a>
+          <a href="#" class="px-6 py-3 border border-gray-300 text-gray-700 font-medium rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-300 transition-all flex items-center justify-center">
+            <i class="fa fa-info-circle mr-2"></i>
+            <span>了解更多</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-white border-t border-gray-200 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex items-center justify-center space-x-2">
+        <i class="fa fa-plane text-primary"></i>
+        <span class="text-gray-600">2025  ©  虚拟长征联盟制作</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <!-- 联系我们模态框 -->
+<div id="contact-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden fade-in">
+  <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 overflow-hidden">
+    <div class="p-6 border-b border-gray-200">
+      <h3 class="text-xl font-bold text-dark flex items-center">
+        <i class="fa fa-info-circle text-primary mr-2"></i>
+        版权信息
+      </h3>
+    </div>
+    <div class="p-6">
+      <div class="text-center mb-4">
+        <img src="https://placehold.co/120x120/165DFF/FFFFFF?text=虚拟长征联盟" alt="虚拟长征联盟" class="mx-auto mb-4 rounded-lg">
+        <h4 class="text-lg font-semibold text-dark">虚拟长征联盟</h4>
+        <p class="text-gray-600 mt-2">总部群号: 663886062</p>
+      </div>
+      <div class="space-y-3 text-gray-600">
+        <p>本系统提供全球机场频率查询服务，所有数据仅供飞行模拟使用。</p>
+        <p>© 2023 虚拟长征联盟 版权所有。</p>
+      </div>
+    </div>
+    <div class="px-6 py-4 bg-gray-50 flex justify-center">
+      <button 
+        id="close-modal" 
+        class="px-6 py-2 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all"
+        onclick="closeContactModal()"
+      >
+        关闭
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+  // 打开联系我们模态框
+  function openContactModal() {
+    document.getElementById('contact-modal').classList.remove('hidden');
+    // 禁止背景滚动
+    document.body.style.overflow = 'hidden';
+  }
+  
+  // 关闭联系我们模态框
+  function closeContactModal() {
+    document.getElementById('contact-modal').classList.add('hidden');
+    // 恢复背景滚动
+    document.body.style.overflow = 'auto';
+  }
+  
+  // 点击模态框外部关闭
+  document.getElementById('contact-modal').addEventListener('click', function(event) {
+    if (event.target === this) {
+      closeContactModal();
+    }
+  });
+  
+  // ESC键关闭模态框
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape' && !document.getElementById('contact-modal').classList.contains('hidden')) {
+      closeContactModal();
+    }
+  });
+</script>
+</body>
+</html>
